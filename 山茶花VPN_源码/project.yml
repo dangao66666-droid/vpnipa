@@ -1,0 +1,50 @@
+name: ShanChaHua
+options:
+  bundleIdPrefix: com.shanchahua
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+
+targets:
+  山茶花:
+    type: application
+    platform: iOS
+    sources:
+      - path: 山茶花
+        excludes:
+          - "*.entitlements"
+          - "Info.plist"
+          - "Resources/**"
+    resources:
+      - path: 山茶花/Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.shanchahua.vpn
+        PRODUCT_NAME: 山茶花
+        INFOPLIST_FILE: 山茶花/Info.plist
+        CODE_SIGN_ENTITLEMENTS: 山茶花/山茶花.entitlements
+    dependencies:
+      - target: 山茶花Tunnel
+        embed: true
+        codeSign: true
+
+  山茶花Tunnel:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: 山茶花Tunnel
+        excludes:
+          - "*.entitlements"
+          - "Info.plist"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.shanchahua.vpn.tunnel
+        PRODUCT_NAME: 山茶花Tunnel
+        INFOPLIST_FILE: 山茶花Tunnel/Info.plist
+        CODE_SIGN_ENTITLEMENTS: 山茶花Tunnel/山茶花Tunnel.entitlements
